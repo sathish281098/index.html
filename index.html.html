@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hardee Mortgage Solutions — Sydney's Trusted Mortgage Brokers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --teal:      #0B4F5E;
+  --teal-mid:  #0E7A8C;
+  --teal-lt:   #D4EFF3;
+  --gold:      #C9840A;
+  --gold-lt:   #FFF3D9;
+  --off-white: #F8FAFB;
+  --cream:     #FDFCF8;
+  --text:      #0D1C22;
+  --muted:     #5A7A85;
+  --border:    #D0E4E9;
+  --white:     #FFFFFF;
+  --success:   #1A6B3C;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(253,252,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-mark {
+  width: 34px; height: 34px;
+  background: var(--teal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-mark span {
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+  line-height: 1.2;
+}
+.nav-brand small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: .5px;
+}
+.nav-cta {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--teal-mid); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--teal) 0%, #0E6B7A 50%, #1A8C9A 100%);
+  clip-path: polygon(0 0, 58% 0, 50% 100%, 0 100%);
+  z-index: 0;
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 20%, rgba(201,132,10,0.12) 0%, transparent 40%);
+  z-index: 0;
+}
+.hero-left {
+  position: relative;
+  z-index: 1;
+  padding: 80px 5% 80px 8%;
+  color: #fff;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 28px;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.hero-h1 em {
+  font-style: normal;
+  color: #FFD580;
+}
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.82);
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+.trust-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+.trust-icon {
+  width: 20px; height: 20px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+
+/* ── HERO FORM ── */
+.hero-right {
+  position: relative;
+  z-index: 1;
+  padding: 80px 8% 80px 5%;
+  display: flex;
+  justify-content: center;
+}
+.form-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 80px rgba(11,79,94,0.18);
+  width: 100%;
+  max-width: 440px;
+  animation: slideUp .6s ease both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.form-tag {
+  display: inline-block;
+  background: var(--gold-lt);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.form-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teal);
+  margin-bottom: 6px;
+  letter-spacing: .2px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--off-white);
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--teal-mid);
+  box-shadow: 0 0 0 3px rgba(14,122,140,0.12);
+  background: #fff;
+}
+.form-group input::placeholder { color: #A0B8C0; }
+
+.form-submit {
+  width: 100%;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  margin-top: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit:hover { background: var(--teal-mid); }
+.form-submit:active { transform: scale(0.99); }
+.form-disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* ── SUCCESS STATE ── */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.success-icon {
+  width: 64px; height: 64px;
+  background: #EAF7EF;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+.success-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--success);
+  margin-bottom: 8px;
+}
+.success-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--teal);
+  padding: 32px 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #FFD580;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+
+/* ── SERVICES ── */
+.section {
+  padding: 80px 5%;
+}
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform .25s;
+  transform-origin: left;
+}
+.service-card:hover { box-shadow: 0 12px 40px rgba(11,79,94,0.1); transform: translateY(-3px); border-color: var(--teal-lt); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 48px; height: 48px;
+  background: var(--teal-lt);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.service-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── WHY US ── */
+.why-section {
+  background: var(--teal);
+  padding: 80px 5%;
+  position: relative;
+  overflow: hidden;
+}
+.why-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+}
+.why-section .section-eyebrow { color: #FFD580; }
+.why-section .section-title { color: #fff; }
+.why-section .section-sub { color: rgba(255,255,255,0.7); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.why-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.why-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(255,213,128,0.4);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.why-text-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.why-text-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+
+/* ── TESTIMONIALS ── */
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.testi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+}
+.stars {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.testi-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testi-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.testi-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal);
+}
+.testi-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── PROCESS ── */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.process-step {
+  text-align: center;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+.step-circle {
+  width: 56px; height: 56px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  border: 4px solid var(--cream);
+}
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.step-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── BOTTOM CTA ── */
+.bottom-cta {
+  background: var(--gold-lt);
+  border-top: 1px solid #F0D9A8;
+  border-bottom: 1px solid #F0D9A8;
+  padding: 64px 5%;
+  text-align: center;
+}
+.bottom-cta .section-title { margin-bottom: 8px; }
+.bottom-cta .section-sub { margin: 0 auto 32px; text-align: center; }
+.cta-btn-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 15px 32px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--teal-mid); }
+.btn-outline {
+  background: transparent;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { background: var(--teal); color: #fff; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--teal);
+  color: rgba(255,255,255,0.6);
+  padding: 40px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 600;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color .2s;
+}
+.footer-links a:hover { color: #fff; }
+.footer-legal {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  width: 100%;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ── COMPLIANCE BADGE ── */
+.compliance-bar {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.comp-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.comp-dot {
+  width: 8px; height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-bg { clip-path: polygon(0 0, 100% 0, 100% 45%, 0 55%); }
+  .hero-left { padding: 60px 6% 120px; }
+  .hero-right { padding: 0 6% 60px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .stat-item:nth-child(3), .stat-item:last-child { border-bottom: none; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-steps::before { display: none; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark"><span>H</span></div>
+    <div class="nav-brand">
+      Hardee Mortgage Solutions
+      <small>Sydney's Trusted Brokers</small>
+    </div>
+  </div>
+  <a href="#lead-form" class="nav-cta">Get Free Assessment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Sydney's Mortgage Experts
+    </div>
+    <h1 class="hero-h1">
+      Get the <em>right home loan</em> —<br/>
+      not just any loan.
+    </h1>
+    <p class="hero-sub">
+      We compare 40+ lenders to find the best rate for your situation.
+      First home buyers, investors, refinancers — we've helped thousands
+      of Sydneysiders get into their dream homes faster.
+    </p>
+    <div class="trust-row">
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        100% Free Service
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        40+ Lenders Compared
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        ASIC Accredited
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAD FORM -->
+  <div class="hero-right" id="lead-form">
+    <div class="form-card">
+      <!-- Form state -->
+      <div id="form-content">
+        <div class="form-tag">Free — No Obligation</div>
+        <h2 class="form-title">Book Your Free Home Loan Assessment</h2>
+        <p class="form-sub">Fill in your details and a specialist will call you within 24 hours.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="Sarah"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Mitchell"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="phone" placeholder="04XX XXX XXX"/>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="sarah@email.com.au"/>
+        </div>
+
+        <div class="form-group">
+          <label>I am looking to...</label>
+          <select id="purpose">
+            <option value="">Select your goal</option>
+            <option>Buy my first home</option>
+            <option>Refinance my current loan</option>
+            <option>Buy an investment property</option>
+            <option>Upgrade / move to a new home</option>
+            <option>Access my home equity</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Approximate Loan Amount</label>
+          <select id="loan-amt">
+            <option value="">Select a range</option>
+            <option>Under $500,000</option>
+            <option>$500,000 – $750,000</option>
+            <option>$750,000 – $1,000,000</option>
+            <option>$1,000,000 – $1,500,000</option>
+            <option>Over $1,500,000</option>
+          </select>
+        </div>
+
+        <button class="form-submit" onclick="submitForm()">
+          Get My Free Assessment →
+        </button>
+        <p class="form-disclaimer">
+          By submitting, you agree to our Privacy Policy. We will never share your details.
+          Hardee Mortgage Solutions — Credit Representative [535187] | ACL [391237]
+        </p>
+      </div>
+
+      <!-- Success state -->
+      <div class="form-success" id="form-success">
+        <div class="success-icon">✓</div>
+        <h3 class="success-title">You're all set!</h3>
+        <p class="success-sub">
+          Thanks! One of our Sydney mortgage specialists will call you within 24 hours to discuss your home loan options.<br/><br/>
+          In the meantime, check your email for a confirmation and our free Home Buyer's Guide.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Lenders Compared</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$400</div>
+    <div class="stat-label">Average Monthly Saving for Refinancers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5%</div>
+    <div class="stat-label">Min. Deposit for First Home Buyers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24hr</div>
+    <div class="stat-label">Callback Guarantee</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-eyebrow">What We Do</div>
+  <h2 class="section-title">Mortgage solutions for every Sydney buyer</h2>
+  <p class="section-sub">Whether you're buying your first home, growing your portfolio, or looking to cut your repayments — we find the right loan for you.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">First Home Buyers</div>
+      <div class="service-desc">We help first home buyers navigate the Sydney property market — from the First Home Guarantee Scheme and stamp duty concessions to finding lenders who approve with as little as 5% deposit.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-name">Refinancing</div>
+      <div class="service-desc">If your home loan is more than 2 years old, you're almost certainly paying too much. We compare your current rate against 40+ lenders and handle the entire switching process for you.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <div class="service-name">Property Investment</div>
+      <div class="service-desc">Investment lending is our specialty. We help Sydney investors structure interest-only loans, access equity, and maximise their borrowing capacity to grow their property portfolio.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <div class="service-name">Self-Employed Borrowers</div>
+      <div class="service-desc">Getting a home loan when you're self-employed in Australia is challenging — but not with the right broker. We know which lenders work best for business owners and contractors.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌏</div>
+      <div class="service-name">Non-Resident & Expat Loans</div>
+      <div class="service-desc">Buying Sydney property from overseas? We specialise in helping expats and non-residents secure Australian home loans and investment mortgages from anywhere in the world.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <div class="service-name">Equity Release & Refinance</div>
+      <div class="service-desc">Access the equity in your existing Sydney property to fund renovations, deposits on investment properties, or consolidate high-interest debts into a single manageable repayment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="section-eyebrow">Why Hardee</div>
+  <h2 class="section-title">Why Sydney homeowners choose us</h2>
+  <p class="section-sub">We're not tied to any single bank. Our only job is to find you the best possible home loan — and make the process as simple as possible.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div>
+        <div class="why-text-title">Completely free to you</div>
+        <div class="why-text-desc">Our service costs you nothing. We're paid by lenders — only when your loan settles. You get expert advice, lender comparisons, and full application support at zero cost.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div>
+        <div class="why-text-title">40+ lenders — not just the big four</div>
+        <div class="why-text-desc">We compare major banks, credit unions, and non-bank lenders to find the sharpest rate and the most flexible terms for your specific situation.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div>
+        <div class="why-text-title">Sydney-based, locally focused</div>
+        <div class="why-text-desc">We know the Sydney property market inside out — from Western Sydney and Parramatta to the Northern Beaches and Eastern Suburbs. Local knowledge matters when you're buying here.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div>
+        <div class="why-text-title">We handle everything</div>
+        <div class="why-text-desc">From pre-approval to settlement — we manage the paperwork, liaise with lenders, and keep you informed every step of the way. You focus on finding your home.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="section-eyebrow">How It Works</div>
+  <h2 class="section-title">4 simple steps to your new home loan</h2>
+  <p class="section-sub">From your first call to settlement, we make the process as straightforward as possible.</p>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Free Assessment</div>
+      <div class="step-desc">Fill in the form above. Our specialist calls you within 24 hours to understand your goals, income, and situation.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Lender Comparison</div>
+      <div class="step-desc">We search 40+ lenders and present you with the best options — explained clearly, no jargon.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">3</div>
+      <div class="step-title">Pre-Approval</div>
+      <div class="step-desc">Once you choose a loan, we submit your application and work to secure your pre-approval quickly.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Settlement</div>
+      <div class="step-desc">We manage all communication with the lender through to settlement. You get the keys — we handle the rest.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--off-white); padding-top:60px; padding-bottom:60px">
+  <div class="section-eyebrow">Client Stories</div>
+  <h2 class="section-title">What our Sydney clients say</h2>
+  <p class="section-sub" style="margin-bottom:36px">Real results from real Sydneysiders we've helped find their perfect home loan.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"We had almost given up on buying in Sydney with just a 10% deposit. Hardee found us a lender and a rate that our bank wouldn't even consider. We settled on our first home in Penrith 6 weeks later."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--teal)">JM</div>
+        <div>
+          <div class="testi-name">James & Mia T.</div>
+          <div class="testi-role">First Home Buyers — Penrith</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"I'd been with the same bank for 11 years and never thought to switch. Hardee found me a rate 0.85% lower — that's saving me $620 a month. I wish I'd called them years ago."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--gold)">RK</div>
+        <div>
+          <div class="testi-name">Rachel K.</div>
+          <div class="testi-role">Refinancer — Chatswood</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"As a self-employed business owner, every broker I called said it would be complicated. Hardee had me pre-approved in 3 days and we bought our third investment property last month."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#1A5C70">DL</div>
+        <div>
+          <div class="testi-name">Daniel L.</div>
+          <div class="testi-role">Property Investor — Parramatta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="section-eyebrow">Get Started Today</div>
+  <h2 class="section-title">Ready to find your best home loan?</h2>
+  <p class="section-sub">Free assessment. No obligation. One call could save you hundreds of dollars every month.</p>
+  <div class="cta-btn-group">
+    <a href="#lead-form" class="btn-primary">Book Free Assessment →</a>
+    <a href="tel:0400000000" class="btn-outline">Call Us: +61 402 034 287</a>
+  </div>
+</section>
+
+<!-- COMPLIANCE BAR -->
+<div class="compliance-bar">
+  <div class="comp-badge"><span class="comp-dot"></span> ASIC Regulated</div>
+  <div class="comp-badge"><span class="comp-dot"></span> Australian Credit Licence [XXXXX]</div>
+  <div class="comp-badge"><span class="comp-dot"></span> MFAA Member</div>
+  <div class="comp-badge"><span class="comp-dot"></span> AFCA Member</div>
+  <div class="comp-badge"><span class="comp-dot"></span> Privacy Act Compliant</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Hardee Mortgage Solutions</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#process">How It Works</a>
+    <a href="#lead-form">Get Assessment</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <div class="footer-legal">
+    Hardee Mortgage Solutions is a credit representative [XXXXX] of [Aggregator Name] (ACL [XXXXX]).
+    This website provides general information only and does not constitute financial advice.
+    Credit criteria, fees, charges and terms apply. Always consider your personal circumstances or seek professional advice.
+    © 2024 Hardee Mortgage Solutions. All rights reserved. Sydney, NSW, Australia.
+  </div>
+</footer>
+
+<script>
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const purpose = document.getElementById('purpose').value;
+  const loanAmt = document.getElementById('loan-amt').value;
+
+  if (!fname || !lname || !phone || !email) {
+    alert('Please fill in your name, phone number, and email to continue.');
+    return;
+  }
+
+  if (!email.includes('@')) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  // 🔥 GOOGLE FORM SUBMIT
+  const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSeUAX162nD9luJn6OSTfwEa9J9iSt9Hc78_ncKTjoK_200--Q/formResponse";
+
+  const formData = new FormData();
+  formData.append("entry.1286957327", fname + " " + lname);
+  formData.append("entry.1784619645", phone);
+  formData.append("entry.422919320", phone);
+  formData.append("entry.2911100", email);
+  formData.append("entry.2039328504", purpose);
+  formData.append("entry.757897927", loanAmt);
+ console.log({
+  name: fname + " " + lname,
+  phone: phone,
+  email: email,
+  purpose: purpose,
+  budget: loanAmt
+});
+  fetch(formURL, {
+    method: "POST",
+    mode: "no-cors",
+    body: formData
+  });
+
+  // ✅ SHOW SUCCESS UI
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+
+  console.log('Lead sent to Google Sheets');
+};
+</script>
+</body>
+</html>
